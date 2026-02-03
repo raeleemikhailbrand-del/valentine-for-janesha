@@ -1,0 +1,208 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffb6c1, #ff6f91);
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .container {
+        position: relative;
+        background: rgba(255, 105, 135, 0.88);
+        padding: 40px 50px;
+        border-radius: 20px;
+        text-align: center;
+        z-index: 10;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        max-width: 90%;
+    }
+
+    h1 {
+        font-size: 2.2em;
+        margin-bottom: 30px;
+    }
+
+    .option {
+        margin: 20px 0;
+        font-size: 1.3em;
+        position: relative;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.5);
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+    #noOption {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        cursor: not-allowed;
+    }
+
+    .message {
+        margin-top: 25px;
+        font-size: 1.5em;
+        display: none;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-110vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        top: -10px;
+        width: 10px;
+        height: 10px;
+        opacity: 0.9;
+        animation: fall linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    @media (max-width: 600px) {
+        h1 {
+            font-size: 1.8em;
+        }
+        .container {
+            padding: 30px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine, Janesha? 💘</h1>
+
+    <div class="option">
+        <label>
+            <input type="checkbox" id="yesBox">
+            Yes 💖
+        </label>
+    </div>
+
+    <div class="option" id="noOption">
+        <label>
+            <input type="checkbox" disabled>
+            No 💔
+        </label>
+    </div>
+
+    <div class="message" id="message">
+        YAY Janesha!! 💕🥰 I knew it!!
+    </div>
+</div>
+
+<!-- Romantic Music -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const yesBox = document.getElementById("yesBox");
+    const message = document.getElementById("message");
+    const noOption = document.getElementById("noOption");
+    const music = document.getElementById("music");
+
+    // YES interaction
+    yesBox.addEventListener("change", () => {
+        if (yesBox.checked) {
+            message.style.display = "block";
+            music.play().catch(() => {});
+            launchConfetti();
+        } else {
+            message.style.display = "none";
+        }
+    });
+
+    // Runaway "No"
+    document.addEventListener("mousemove", (e) => {
+        const rect = noOption.getBoundingClientRect();
+        const distance = Math.hypot(
+            e.clientX - (rect.left + rect.width / 2),
+            e.clientY - (rect.top + rect.height / 2)
+        );
+
+        if (distance < 100) {
+            const x = Math.random() * (window.innerWidth - rect.width);
+            const y = Math.random() * (window.innerHeight - rect.height);
+            noOption.style.left = x + "px";
+            noOption.style.top = y + "px";
+        }
+    });
+
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+
+    // Confetti explosion
+    function launchConfetti() {
+        for (let i = 0; i < 120; i++) {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.backgroundColor =
+                ["#fff", "#ffb6c1", "#ff6f91", "#ffd1dc"][Math.floor(Math.random() * 4)];
+            confetti.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 5000);
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
